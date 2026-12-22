@@ -1,0 +1,8 @@
+RECEIPT
+Vendor: MTR Corporation
+Date: 2026-12-12
+Trip ID: TRIP-HK-2026
+Category: Transit
+Route: Central <-> Quarry Bay (client office)
+Total Paid: HKD 48.00
+Payment: Octopus Card

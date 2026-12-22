@@ -1,0 +1,64 @@
+[
+  {
+    "type": "booking_email",
+    "amount": 4000.0,
+    "currency": "HKD",
+    "date": "2026-12-10",
+    "vendor": "Harbour Grand Hotel Hong Kong",
+    "trip_id": "TRIP-HK-2026",
+    "links": [
+      "HG-20261210",
+      "TRIP-HK-2026"
+    ],
+    "authority": 1,
+    "source": "booking_email.txt"
+  },
+  {
+    "type": "invoice",
+    "amount": 4400.0,
+    "currency": "HKD",
+    "date": "2026-12-14",
+    "vendor": "Harbour Grand Hotel Hong Kong",
+    "trip_id": "TRIP-HK-2026",
+    "links": [
+      "INV-HG-20261214",
+      "HG-20261210",
+      "TRIP-HK-2026"
+    ],
+    "authority": 3,
+    "source": "final_invoice.pdf"
+  },
+  {
+    "type": "receipt",
+    "amount": 95.0,
+    "currency": "HKD",
+    "date": "2026-12-13",
+    "vendor": "Blue Bottle Coffee Central",
+    "trip_id": "TRIP-HK-2026",
+    "links": [],
+    "authority": 2,
+    "source": "receipt_coffee.txt"
+  },
+  {
+    "type": "receipt",
+    "amount": 680.0,
+    "currency": "HKD",
+    "date": "2026-12-12",
+    "vendor": "Yum Cha Central",
+    "trip_id": "TRIP-HK-2026",
+    "links": [],
+    "authority": 2,
+    "source": "receipt_dinner.txt"
+  },
+  {
+    "type": "receipt",
+    "amount": 48.0,
+    "currency": "HKD",
+    "date": "2026-12-12",
+    "vendor": "MTR Corporation",
+    "trip_id": "TRIP-HK-2026",
+    "links": [],
+    "authority": 2,
+    "source": "receipt_mtr.txt"
+  }
+]

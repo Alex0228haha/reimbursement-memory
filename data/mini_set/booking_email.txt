@@ -1,0 +1,11 @@
+From: reservations@harbourgrand.example
+To: alex@company.example
+Subject: Booking Confirmation - Harbour Grand Hotel Hong Kong (Ref: HG-20261210)
+Date: 2026-12-10
+Trip ID: TRIP-HK-2026
+
+Dear Alex,
+This confirms your reservation for 2 nights (12 Dec 2026 - 14 Dec 2026).
+Room Rate Estimate: HKD 2000 per night (before taxes and service charge).
+Estimated Total: HKD 4000.00
+Note: Final charges will be confirmed on the checkout invoice.

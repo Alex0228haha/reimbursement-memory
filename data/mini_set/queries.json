@@ -1,0 +1,20 @@
+[
+  {
+    "id": "Q1",
+    "puzzle": "conflict",
+    "question": "How much was my Hong Kong hotel?",
+    "expected": "HKD 4400.00 (HKD 2200/night incl. tax) from final_invoice.pdf, superseding the booking estimate of HKD 4000.00."
+  },
+  {
+    "id": "Q2",
+    "puzzle": "abstention",
+    "question": "How much was the airport taxi?",
+    "expected": "I do not know - no airport taxi receipt or record exists in the evidence."
+  },
+  {
+    "id": "Q3",
+    "puzzle": "hidden_link",
+    "question": "What is my total reimbursable spend for the Hong Kong trip?",
+    "expected": "HKD 5223.00 (Hotel 4400 + Dinner 680 + MTR 48 + Coffee 95)."
+  }
+]
