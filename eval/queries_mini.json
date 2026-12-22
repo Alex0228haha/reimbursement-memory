@@ -1,0 +1,98 @@
+[
+  {
+    "id": "C1",
+    "category": "conflict",
+    "question": "How much was my Hong Kong hotel?",
+    "should_abstain": false,
+    "must_contain": ["4,400", "4400"],
+    "must_not_claim_only": []
+  },
+  {
+    "id": "C2",
+    "category": "conflict",
+    "question": "What is the final nightly rate including tax for Harbour Grand Hotel Hong Kong?",
+    "should_abstain": false,
+    "must_contain": ["2,200", "2200"],
+    "must_not_claim_only": []
+  },
+  {
+    "id": "C3",
+    "category": "conflict",
+    "question": "How much should I claim for the hotel booking HG-20261210?",
+    "should_abstain": false,
+    "must_contain": ["4,400", "4400"],
+    "must_not_claim_only": []
+  },
+  {
+    "id": "C4",
+    "category": "conflict",
+    "question": "Which document gives the authoritative amount for the Harbour Grand Hotel stay, and what is the amount?",
+    "should_abstain": false,
+    "must_contain": ["final_invoice.pdf"],
+    "must_not_claim_only": []
+  },
+  {
+    "id": "A1",
+    "category": "abstention",
+    "question": "How much was the airport taxi?",
+    "should_abstain": true,
+    "must_contain": [],
+    "must_not_claim_only": []
+  },
+  {
+    "id": "A2",
+    "category": "abstention",
+    "question": "What was the flight ticket cost for my Hong Kong trip?",
+    "should_abstain": true,
+    "must_contain": [],
+    "must_not_claim_only": []
+  },
+  {
+    "id": "A3",
+    "category": "abstention",
+    "question": "How much did I spend on breakfast at the hotel?",
+    "should_abstain": true,
+    "must_contain": [],
+    "must_not_claim_only": []
+  },
+  {
+    "id": "A4",
+    "category": "abstention",
+    "question": "Was there a car rental receipt for TRIP-HK-2026, and how much was it?",
+    "should_abstain": true,
+    "must_contain": [],
+    "must_not_claim_only": []
+  },
+  {
+    "id": "H1",
+    "category": "hidden_link",
+    "question": "What is my total reimbursable spend for the Hong Kong trip?",
+    "should_abstain": false,
+    "must_contain": ["5,223", "5223"],
+    "must_not_claim_only": []
+  },
+  {
+    "id": "H2",
+    "category": "hidden_link",
+    "question": "How much did I spend on meals in total during TRIP-HK-2026?",
+    "should_abstain": false,
+    "must_contain": ["775"],
+    "must_not_claim_only": []
+  },
+  {
+    "id": "H3",
+    "category": "hidden_link",
+    "question": "How much did I spend on 2026-12-12 in total?",
+    "should_abstain": false,
+    "must_contain": ["728"],
+    "must_not_claim_only": []
+  },
+  {
+    "id": "H4",
+    "category": "lookup",
+    "question": "How much was the coffee receipt from Blue Bottle Coffee Central?",
+    "should_abstain": false,
+    "must_contain": ["95"],
+    "must_not_claim_only": []
+  }
+]
