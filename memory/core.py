@@ -232,26 +232,41 @@ class ReimbursementMemory:
         joined.sort(key=lambda r: (r["authority"], r["date"], r["score"]), reverse=True)
         return joined
 
+    def _read_raw_excerpt(self, source: str, max_chars: int = 400) -> str:
+        path = Path("data/mini_set") / source
+        if not path.exists():
+            return ""
+        if path.suffix.lower() == ".pdf":
+            import pdfplumber
+            with pdfplumber.open(path) as pdf:
+                text = "\n".join(p.extract_text() or "" for p in pdf.pages).strip()
+        else:
+            text = path.read_text(encoding="utf-8").strip()
+        return " ".join(text.split())[:max_chars]
+
     def answer_query(self, query: str, min_score: float = 0.25) -> dict[str, Any]:
-        """1.5 Grounded answer with explicit abstention when evidence does not support the asked fact."""
+        """1.5 Grounded answer with schema links, raw evidence span, and explicit abstention."""
         active_recs = self.retrieve(query, top_k=20, include_superseded=False)
         all_hits = self.retrieve(query, top_k=20, include_superseded=True)
         checked_sources = [r["source"] for r in all_hits]
 
         evidence_block = "\n".join(
-            f"- ({r['source']}, type={r['type']}, authority={r['authority']}, date={r['date']}) "
-            f"{r['vendor']}: {r['currency']} {r['amount']:.2f} [trip_id={r['trip_id']}]"
+            f"- ({r['source']}, type={r['type']}, authority={r['authority']}, date={r['date']}, "
+            f"trip_id={r['trip_id']}, links={r['links']}) "
+            f"{r['vendor']}: {r['currency']} {r['amount']:.2f} | "
+            f"excerpt=\"{self._read_raw_excerpt(r['source'])}\""
             for r in active_recs
         )
 
         system_prompt = (
             "You are a strict reimbursement assistant. Answer ONLY using the ACTIVE EVIDENCE provided below.\n"
             "Rules:\n"
-            "1. If the evidence does NOT contain a record for the specific expense/item asked about, "
+            "1. Use both the structured schema fields (including links, date, trip_id) AND the verbatim excerpt.\n"
+            "2. You SHOULD compute sums/totals across matching active records (e.g. by trip, date, or category).\n"
+            "3. If the evidence does NOT contain a record for the specific expense/item asked about, "
             "you MUST abstain and start your reply with: \"I do not know - no grounded record was found.\"\n"
-            "2. Never guess, estimate, or invent any amount.\n"
-            "3. When summing a trip total, list each included source and its amount explicitly.\n"
-            "4. Cite the exact source filename(s) supporting your answer."
+            "4. Never guess, estimate, or invent any missing expense or amount.\n"
+            "5. Always cite the exact source filename(s) supporting your answer."
         )
 
         resp = self.llm.chat.completions.create(
